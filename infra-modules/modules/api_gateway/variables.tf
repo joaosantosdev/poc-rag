@@ -43,7 +43,16 @@ variable "disable_execute_api_endpoint" {
 
 # ---------- Apenas REST ----------
 
-mas
+variable "endpoint_type" {
+  description = "REST: tipo de endpoint (REGIONAL, EDGE ou PRIVATE)."
+  type        = string
+  default     = "REGIONAL"
+
+  validation {
+    condition     = contains(["REGIONAL", "EDGE", "PRIVATE"], var.endpoint_type)
+    error_message = "endpoint_type deve ser REGIONAL, EDGE ou PRIVATE."
+  }
+}
 
 variable "vpc_endpoint_ids" {
   description = "REST PRIVATE: IDs dos VPC endpoints (execute-api) com acesso à API."
