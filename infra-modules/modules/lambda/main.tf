@@ -52,7 +52,7 @@ resource "aws_lambda_permission" "resource_policy" {
   for_each       = local.resource_policy_statements
   statement_id   = each.key
   action         = each.value.action
-  function_name  = aws_lambda_functppion.lambda.function_name
+  function_name  = aws_lambda_function.lambda.function_name
   qualifier      = try(aws_lambda_alias.alias[0].name, null)
   principal      = each.value.principal
   source_arn     = each.value.source_arn

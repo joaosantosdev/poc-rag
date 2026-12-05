@@ -7,7 +7,7 @@ locals {
 
 # Role de execução
 module "iam" {
-  source       = "../../modules/iam"
+  source     = "../../modules/iam"
   project_id = "poc-rag"
 
   policies = {
@@ -26,7 +26,7 @@ module "iam" {
 }
 
 module "lambda_example" {
-  source       = "../../modules/lambda"
+  source     = "../../modules/lambda"
   project_id = "poc-rag"
 
   name     = "example-hello"

@@ -31,8 +31,10 @@ locals {
   )
 
   # Resource policy: aplica as template_vars e indexa os statements pelo Sid
-  resource_policy = var.resource_policy_file == null ? { Statement = [] } : jsondecode(
-    templatefile(var.resource_policy_file, var.template_vars)
+  # Os dois lados do condicional são string (JSON): o jsondecode vem depois,
+  # senão o Terraform reclama de tipos diferentes entre { Statement = [] } e o arquivo
+  resource_policy = jsondecode(
+    var.resource_policy_file == null ? jsonencode({ Statement = [] }) : templatefile(var.resource_policy_file, var.template_vars)
   )
 
   resource_policy_statements = {
