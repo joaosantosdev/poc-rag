@@ -1,0 +1,20 @@
+{
+  "Comment": "Fluxo de exemplo sem dependências externas",
+  "StartAt": "Prepare",
+  "States": {
+    "Prepare": {
+      "Type": "Pass",
+      "Result": { "status": "started" },
+      "ResultPath": "$.prepare",
+      "Next": "Wait"
+    },
+    "Wait": {
+      "Type": "Wait",
+      "Seconds": ${wait_seconds},
+      "Next": "Done"
+    },
+    "Done": {
+      "Type": "Succeed"
+    }
+  }
+}

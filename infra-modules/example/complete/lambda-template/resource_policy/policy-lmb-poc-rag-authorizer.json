@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowApiGateway",
+      "Effect": "Allow",
+      "Principal": { "Service": "apigateway.amazonaws.com" },
+      "Action": "lambda:InvokeFunction",
+      "Condition": {
+        "ArnLike": { "AWS:SourceArn": "arn:aws:execute-api:${region}:${account_id}:*" }
+      }
+    }
+  ]
+}

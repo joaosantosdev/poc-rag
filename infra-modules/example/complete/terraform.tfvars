@@ -1,0 +1,5 @@
+environment  = "dev"
+aws_region   = "us-east-1"
+allowed_cidr = "0.0.0.0/0"
+db_cluster   = "poc-rag-db"
+db_secret    = "poc-rag-db-secret"

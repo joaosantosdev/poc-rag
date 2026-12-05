@@ -1,0 +1,36 @@
+# ---------- Terraform ----------
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfplan
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Variáveis sensíveis locais
+*.auto.tfvars
+secrets.tfvars
+
+# Pacotes gerados das Lambdas (source_dir)
+**/.build/
+
+# ---------- Python (código de exemplo das Lambdas) ----------
+__pycache__/
+*.py[cod]
+.venv/
+
+# ---------- IDE ----------
+.idea/workspace.xml
+.idea/shelf/
+.idea/usage.statistics.xml
+.idea/dictionaries/
+.vscode/
+
+# ---------- Sistema ----------
+.DS_Store
+Thumbs.db

@@ -1,0 +1,15 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowS3ExampleDocuments",
+      "Effect": "Allow",
+      "Principal": { "Service": "s3.amazonaws.com" },
+      "Action": "lambda:InvokeFunction",
+      "Condition": {
+        "ArnLike": { "AWS:SourceArn": "${bucket_arn}" },
+        "StringEquals": { "AWS:SourceAccount": "${account_id}" }
+      }
+    }
+  ]
+}
