@@ -7,7 +7,7 @@
 
 module "s3_poc_rag_documents" {
   source       = "../../modules/s3"
-  project_name = var.project
+  project_id = var.project
 
   name                        = "poc-rag-documents-${local.account_id}"
   versioning                  = true
@@ -24,7 +24,7 @@ module "s3_poc_rag_documents" {
 
 module "iam" {
   source       = "../../modules/iam"
-  project_name = var.project
+  project_id = var.project
 
   policies = {
     "lmb-poc-rag-authorizer" = { file = "iam-template/policy/policy-lmb-poc-rag-authorizer.json" }
@@ -59,7 +59,7 @@ module "iam" {
 
 module "lambda_poc_rag_ingest" {
   source       = "../../modules/lambda"
-  project_name = var.project
+  project_id = var.project
 
   name       = "poc-rag-ingest"
   role_arn   = module.iam.role_arns["lmb-poc-rag-ingest"]
@@ -77,7 +77,7 @@ module "lambda_poc_rag_ingest" {
 
 module "lambda_poc_rag_authorizer" {
   source       = "../../modules/lambda"
-  project_name = var.project
+  project_id = var.project
 
   name       = "poc-rag-authorizer"
   role_arn   = module.iam.role_arns["lmb-poc-rag-authorizer"]
@@ -107,7 +107,7 @@ module "lambda_poc_rag_authorizer" {
 
 module "sfn_poc_rag_ingest" {
   source       = "../../modules/step_function"
-  project_name = var.project
+  project_id = var.project
 
   name            = "poc-rag-ingest"
   role_arn        = module.iam.role_arns["sfn-poc-rag-ingest"]
@@ -124,7 +124,7 @@ module "sfn_poc_rag_ingest" {
 
 module "evt_poc_rag_documents_created" {
   source       = "../../modules/event_bridge_rule"
-  project_name = var.project
+  project_id = var.project
 
   name               = "poc-rag-documents-created"
   description        = "Upload de documento dispara a ingestão"
@@ -149,7 +149,7 @@ module "evt_poc_rag_documents_created" {
 
 module "apigw_poc_rag" {
   source       = "../../modules/api_gateway"
-  project_name = var.project
+  project_id = var.project
 
   name                 = "poc-rag"
   type                 = "REST"

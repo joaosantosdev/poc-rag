@@ -6,7 +6,7 @@ locals {
 
 module "evt_example_s3_created" {
   source       = "../../modules/event_bridge_rule"
-  project_name = "poc-rag"
+  project_id = "poc-rag"
 
   name               = "example-s3-created"
   description        = "Objeto criado no bucket de exemplo"
@@ -40,7 +40,7 @@ module "evt_example_s3_created" {
 
 module "evt_example_schedule" {
   source       = "../../modules/event_bridge_rule"
-  project_name = "poc-rag"
+  project_id = "poc-rag"
 
   name                = "example-schedule"
   description         = "Dispara a cada 5 minutos"

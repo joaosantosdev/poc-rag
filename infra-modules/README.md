@@ -25,7 +25,7 @@ example/
 - Policies, definições e patterns vêm de **arquivo de template + `template_vars`**, com caminho relativo
   à pasta onde o `terraform` é executado.
 - Cada módulo cuida só da policy do próprio recurso.
-- Todo módulo recebe `project_name` e aplica as tags padrão `Project`, `Module` e `ModuleVersion`
+- Todo módulo recebe `project_id` e aplica as tags padrão `Project`, `Module` e `ModuleVersion`
   (definidas em `locals.tf` de cada módulo; atualize `module_version` a cada release do módulo).
 
 ## Rodando um exemplo

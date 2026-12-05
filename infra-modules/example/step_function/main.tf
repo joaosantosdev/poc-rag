@@ -7,7 +7,7 @@ locals {
 
 module "iam" {
   source       = "../../modules/iam"
-  project_name = "poc-rag"
+  project_id = "poc-rag"
 
   policies = {
     "sfn-example-flow" = { file = "iam-template/policy/policy-sfn-example-flow.json" }
@@ -26,7 +26,7 @@ module "iam" {
 
 module "sfn_example" {
   source       = "../../modules/step_function"
-  project_name = "poc-rag"
+  project_id = "poc-rag"
 
   name            = "example-flow"
   role_arn        = module.iam.role_arns["sfn-example-flow"]

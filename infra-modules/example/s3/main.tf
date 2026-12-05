@@ -6,7 +6,7 @@ locals {
 
 module "s3_example" {
   source       = "../../modules/s3"
-  project_name = "poc-rag"
+  project_id = "poc-rag"
 
   name = "example-documents-${local.account_id}"
   tags = { Owner = "time-rag" }

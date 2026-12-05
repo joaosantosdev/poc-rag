@@ -8,7 +8,7 @@ locals {
 # Role de execução
 module "iam" {
   source       = "../../modules/iam"
-  project_name = "poc-rag"
+  project_id = "poc-rag"
 
   policies = {
     "lmb-example-hello" = { file = "iam-template/policy/policy-lmb-example-hello.json" }
@@ -27,7 +27,7 @@ module "iam" {
 
 module "lambda_example" {
   source       = "../../modules/lambda"
-  project_name = "poc-rag"
+  project_id = "poc-rag"
 
   name     = "example-hello"
   role_arn = module.iam.role_arns["lmb-example-hello"]

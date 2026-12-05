@@ -3,7 +3,7 @@
 
 module "apigw_rest_example" {
   source       = "../../modules/api_gateway"
-  project_name = "poc-rag"
+  project_id = "poc-rag"
 
   name          = "example-rest"
   type          = "REST"
@@ -24,7 +24,7 @@ module "apigw_rest_example" {
 
 module "apigw_http_example" {
   source       = "../../modules/api_gateway"
-  project_name = "poc-rag"
+  project_id = "poc-rag"
 
   name        = "example-http"
   type        = "HTTP"

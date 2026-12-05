@@ -4,7 +4,7 @@ locals {
 
   # Tags padrão: aplicadas por cima das tags informadas (não podem ser sobrescritas)
   default_tags = {
-    Project       = var.project_name
+    Project       = var.project_id
     Module        = local.module_name
     ModuleVersion = local.module_version
   }

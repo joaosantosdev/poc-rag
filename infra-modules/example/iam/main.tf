@@ -2,7 +2,7 @@
 
 module "iam" {
   source       = "../../modules/iam"
-  project_name = "poc-rag"
+  project_id = "poc-rag"
 
   policies = {
     "lmb-example-reader" = { file = "iam-template/policy/policy-lmb-example-reader.json" }

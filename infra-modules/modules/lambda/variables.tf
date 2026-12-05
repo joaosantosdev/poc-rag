@@ -1,10 +1,10 @@
-variable "project_name" {
+variable "project_id" {
   description = "Nome do projeto. Vira a tag padrão Project em todos os recursos."
   type        = string
 
   validation {
-    condition     = length(trimspace(var.project_name)) > 0
-    error_message = "project_name não pode ser vazio."
+    condition     = length(trimspace(var.project_id)) > 0
+    error_message = "project_id não pode ser vazio."
   }
 }
 
