@@ -1,0 +1,14 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowApiGatewayAuthorizer",
+      "Effect": "Allow",
+      "Principal": { "Service": "apigateway.amazonaws.com" },
+      "Action": "lambda:InvokeFunction",
+      "Condition": {
+        "ArnLike": { "AWS:SourceArn": "${apigw_execution_arn}/authorizers/*" }
+      }
+    }
+  ]
+}
